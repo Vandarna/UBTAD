@@ -23,22 +23,29 @@ If you run one of these services and want a page changed or removed, open an iss
 
 | Provider | Hosts | Scope | Status |
 |---|---|---|---|
-| [T-Tickets Varna](providers/t-tickets-varna/) | `tticketsvarna.bg`, `transport-apim-main.azure-api.net` | Varna buses and trolleybuses: tickets, timetables, live departures, trip planning | Partial |
+| [T-Tickets Varna](providers/t-tickets-varna/) | `tticketsvarna.bg`, `transport-apim-main.azure-api.net` | Varna buses and trolleybuses: tickets, timetables, live departures, trip planning, accounts and payments | Documented |
 | [VarnaTraffic](providers/varna-traffic/) | `www.varnatraffic.com` | Varna stops, live arrivals, vehicles, trip planner, timetables | Documented |
 | [Sofia Traffic GTFS](providers/sofia-traffic-gtfs/) | `gtfs.sofiatraffic.bg` | Sofia official open data: static GTFS, vehicle positions, trip updates, alerts. Published by the Sofia Urban Mobility Center. | Documented |
-| [LiveTransport](providers/livetransport/) | `api.livetransport.eu`, `routing.livetransport.eu` | 12 Bulgarian cities: stops, routes, live departures, trip planner | Partial |
+| [LiveTransport](providers/livetransport/) | `api.livetransport.eu`, `routing.livetransport.eu` | Bulgarian and other cities: stops, routes, live vehicles and departures, timetables, dispatches, statistics, trip planner | Documented |
 | [BDZ live map (TrueNorth)](providers/bdz-map-live-truenorth/) | `bdz-map-live.truenorth.bg` | National rail: stations, live trains, disruptions | Documented |
 | [BDZmap](providers/bdzmap/) | `www.bdzmap.com` | National rail: live trains, stations | Documented |
 | [Trinmo](providers/trinmo/) | `map.trinmo.org` | Varna bus shapes; national rail stations, trains, boards, timetable, track shapes | Documented |
 | [OSRM public routing](providers/osrm/) | `router.project-osrm.org`, `routing.openstreetmap.de` | Driving, walking, and cycling routes from OpenStreetMap data | Documented |
 | [BusVarna](providers/busvarna/) | `busvarna.com` | Varna stops, routes, live arrivals, vehicles, timetables (OneBusAway, SIRI and REST) | Documented |
 | [BurgasBus (Telelink)](providers/burgasbus/) | `transport.burgasbus.info`, `www.telelink.city` | Burgas stops, routes, departure boards, live vehicles, trip planner | Documented |
+| [Plovdiv bus timetable (TrueNorth)](providers/bus-plovdiv-truenorth/) | `www.bus.plovdiv.truenorth.bg` | Plovdiv stops, timetables, route shapes (no live data) | Documented |
+| [Plovdiv virtual board (EuroGPS)](providers/transport-plovdiv-eurogps/) | `transport.plovdiv.bg` | Plovdiv stops and live arrivals through a ZK web app | Partial |
 
 Status values:
 
 - Documented: every call we captured has a page with a verified example.
 - Partial: some calls have pages; the rest are listed as known but unwritten.
 - Stub: the folder exists so someone can start on it. Nothing is verified yet.
+
+Individual pages can also say:
+
+- Documented from code: written from the website's JavaScript because calling it would need an account, spend money, or send a real message. Signed-out checks are listed on the page.
+- Legacy: still answers, but the operator's own website no longer uses it.
 
 ## Layout
 
