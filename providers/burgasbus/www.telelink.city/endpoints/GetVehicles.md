@@ -68,11 +68,12 @@ About 3.4 KB gzipped. One of 31 vehicles:
 - `stopStatus`: `IN_TRANSIT_TO`, `INCOMING_AT`, or `STOPPED_AT`, as in GTFS Realtime.
 - `delaySeconds`: seconds late. Negative would mean early.
 - `nextStopArrival`, `lastUpdated`: UTC timestamps.
-- `label`: the number painted on the vehicle. `vehicleId` is an internal ID.
+- `label`: the vehicle's fleet number or registration plate. Both formats appear (`1625`, `A4156HX`). `vehicleId` is an internal ID.
 - `speed`: units unconfirmed. Values around 10 suggest meters per second.
 
 ## Notes
 
+- For one line only, use [GetRouteVehicles](GetRouteVehicles.md).
 - The BurgasBus website requests this every 12 seconds. Don't poll faster.
 
 ## Observed

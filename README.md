@@ -32,7 +32,7 @@ If you run one of these services and want a page changed or removed, open an iss
 | [Trinmo](providers/trinmo/) | `map.trinmo.org` | Varna bus shapes; national rail stations, trains, boards, timetable, track shapes | Documented |
 | [OSRM public routing](providers/osrm/) | `router.project-osrm.org`, `routing.openstreetmap.de` | Driving, walking, and cycling routes from OpenStreetMap data | Documented |
 | [BusVarna](providers/busvarna/) | `busvarna.com` | Varna stops and live arrivals (OneBusAway) | Partial |
-| [BurgasBus (Telelink)](providers/burgasbus/) | `transport.burgasbus.info`, `www.telelink.city` | Burgas stops, routes, live vehicles, trip planner | Documented |
+| [BurgasBus (Telelink)](providers/burgasbus/) | `transport.burgasbus.info`, `www.telelink.city` | Burgas stops, routes, departure boards, live vehicles, trip planner | Documented |
 
 Status values:
 
