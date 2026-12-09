@@ -23,7 +23,9 @@ None are required.
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `limit` | integer | No | How many departures to return. We used `5`. |
+| `limit` | integer | No | How many departures to return. The website asks for 20 at first. |
+| `routes` | comma list | No | Only these route IDs, for example `118-3` |
+| `time` | Unix ms | No | Show departures from this time instead of now |
 
 The city and stop ID go in the path. The stop ID comes from [GetCityData](GetCityData.md).
 
@@ -71,10 +73,10 @@ Each departure is an array of four parts:
 
 | Part | Contents |
 |---|---|
-| `[0]` trip | `[tripId, city, routeRow, destination {bg, en}, "", "3"]`. `routeRow` has the same layout as a route in [GetCityData](GetCityData.md). We don't know what the empty string and the last value (`"3"`) mean. |
-| `[1]` timing | `[scheduledMs, delayMs, realtimeFlag, null]`. The expected time is `scheduledMs + delayMs`. A negative delay means early. The third slot was `1` in all five rows. We assume it marks live data. |
-| `[2]` vehicle | Vehicle ID, such as `"3/0911"` |
-| `[3]` | `null` in every row we saw |
+| `[0]` trip | `[id, city, route, headsign, shortName, brigade]`. `route` has the same layout as in [GetCityData](GetCityData.md). `shortName` was empty in Varna. `brigade` (`"3"`) is the duty number, see [GetBrigades](GetBrigades.md). |
+| `[1]` timing | `[scheduledMs, delayMs, status, platform]`. The expected time is `scheduledMs + delayMs`. A negative delay means early. `status`: `0` scheduled (no vehicle yet), `1` the vehicle is on this trip, `2` it's still on its previous trip, `3` cancelled. |
+| `[2]` vehicle | Vehicle ID, such as `"3/0911"`, or `null` when no vehicle is assigned yet |
+| `[3]` occupancy | `null` in every row we saw. A fifth slot, `driverChange`, can also appear. |
 
 - `hasMore`: `true` when there are more departures beyond `limit`.
 - `alerts`: notices for the stop. It was empty in our sample.

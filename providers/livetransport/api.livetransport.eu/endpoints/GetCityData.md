@@ -60,7 +60,7 @@ Route row, by position:
 |---|---|---|
 | 0 | `"10-3"` | Route ID: line number, a hyphen, and the route type |
 | 1 | `"varna"` | City |
-| 2 | `"default"` | Variant |
+| 2 | `"default"` | Agency ID, from `agencies` in [GetRegions](GetRegions.md) |
 | 3 | `3` | GTFS route type: `3` bus, `11` trolleybus. Varna also had type `4` (ferry). |
 | 4 | `"#1a17aa"` | Color |
 | 5 | `"10"` | Line number shown to riders |
@@ -70,19 +70,21 @@ Stop row, by position:
 
 | Index | Example | Meaning |
 |---|---|---|
-| 0 | `"1001"` | Stop ID. Use it with [GetVirtualBoard](GetVirtualBoard.md). |
+| 0 | `"1001"` | Stop ID. Use it with [GetVirtualBoard](GetVirtualBoard.md) and [GetTimetable](GetTimetable.md). |
 | 1 | `"varna"` | City. Railway stops in the snapshot have `"bdz"`. |
 | 2 | `[3, 11]` | Route types that serve the stop |
 | 3 | `{bg, en}` | Stop name |
 | 4 | `"880238"` | Public stop code. In Varna these use the same six-digit `88xxxx` format as the Ttickets Varna API. |
 | 5 | `[lat, lon]` | Coordinates |
-| 6 | `294` | Probably a bearing in degrees. Unconfirmed. |
+| 6 | `294` | Bearing in degrees (named `bearing` in the website's code) |
 | 7 | `[...]` | Route IDs that serve the stop |
 
 ## Notes
 
 - `Cache-Control: public, max-age=120, must-revalidate` with an ETag. The snapshot rarely changes in a day, so cache it for an hour or more.
 - Use one request per city, not one per stop.
+- Live vehicles aren't in this snapshot. They come over the [WebSocket](WebSocket.md).
+- The field names above come from the website's `js/api.js`.
 
 ## Observed
 

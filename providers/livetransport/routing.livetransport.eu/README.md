@@ -1,11 +1,11 @@
 # routing.livetransport.eu
 
 - Provider: [LiveTransport](../)
-- Status: Partial
+- Status: Legacy. The website no longer calls this host.
 
 ## What this host does
 
-Runs LiveTransport's journey planner for each city.
+Runs LiveTransport's older journey planner. The website's current code plans trips through [`api.livetransport.eu/{city}/plan`](../api.livetransport.eu/endpoints/GetPlan.md) instead, which returns the same itinerary layout. This host still answered on 2026-12-09.
 
 Base URL: `https://routing.livetransport.eu/{city}/`
 
@@ -24,7 +24,7 @@ None.
 
 | Page | Method | Path | Auth | Status |
 |---|---|---|---|---|
-| [GetPlan](endpoints/GetPlan.md) | GET | `/{city}/plan` | None | Partial |
+| [GetPlan](endpoints/GetPlan.md) | GET | `/{city}/plan` | None | Legacy |
 
 ## Changelog
 

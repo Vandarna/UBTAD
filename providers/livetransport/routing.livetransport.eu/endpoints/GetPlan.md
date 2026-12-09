@@ -3,7 +3,7 @@
 - Provider: `livetransport`
 - Host: `routing.livetransport.eu`
 - What it does: plans trips between two points in a city by walking and public transport.
-- Status: Partial. We captured only a walking result, so the fields of a transit leg are unknown.
+- Status: Legacy. The website now uses [GetPlan on api.livetransport.eu](../../api.livetransport.eu/endpoints/GetPlan.md), which documents transit legs. This older planner returned only walking results in our tests.
 
 | | |
 |---|---|
@@ -76,7 +76,8 @@ None.
 
 ## Notes
 
-- Unknown: the fields of a bus or trolleybus leg, and what causes the 520 errors.
+- Unknown: what caused the 520 errors. A short trip through a proxy also returned 200 later the same day.
+- New code should use the planner on `api.livetransport.eu`. Its itineraries have the same top-level fields (`id`, `startTime`, `endTime`, `duration`, `transfers`, `legs`).
 - Planning is expensive and the limit is 60 a minute. Don't plan on every keystroke, and cache results.
 
 ## Observed

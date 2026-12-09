@@ -1,19 +1,19 @@
 # LiveTransport
 
-- Status: Partial
+- Status: Documented
 
 ## What it is
 
-livetransport.eu is a live public transport site that covers several Bulgarian cities. For each city it offers a stop and route snapshot, live departure boards, and a journey planner. These pages cover bus, trolleybus, and tram data only. The snapshots also contain some rail and ferry entries, which we don't document.
+livetransport.eu is a live public transport site. It started with Bulgarian cities and now lists 14 countries and regions, including Romania, in its city list. For each city it offers a stop and route snapshot, live vehicles, departure boards, timetables, and a trip planner. Some cities also get dispatch records (which vehicle ran which trip) and punctuality statistics. The snapshots can include rail and ferry entries.
 
-Cities known to use this API, by slug: `varna`, `sofia`, `plovdiv`, `burgas`, `stara-zagora`, `pleven`, `sliven`, `dobrich`, `blagoevgrad`, `asenovgrad`, `kazanlak`, `samokov`. We verified only `varna` directly.
+Bulgarian city slugs include `varna`, `sofia`, `plovdiv`, `burgas`, `stara-zagora`, `pleven`, `sliven`, `dobrich`, `blagoevgrad`, `asenovgrad`, `kazanlak`, and `samokov`. The full list is in [GetRegions](api.livetransport.eu/endpoints/GetRegions.md). We tested the endpoints with `varna`, and the WebSocket with `varna` and `sofia`.
 
 ## Hosts
 
 | Host | Role | Status |
 |---|---|---|
-| [`api.livetransport.eu`](api.livetransport.eu/) | City data snapshot and live departure boards | Documented |
-| [`routing.livetransport.eu`](routing.livetransport.eu/) | Journey planner | Partial |
+| [`api.livetransport.eu`](api.livetransport.eu/) | The whole API: cities, routes, stops, live departures, trips, timetables, vehicles, dispatches, statistics, trip planner, WebSocket | Documented |
+| [`routing.livetransport.eu`](routing.livetransport.eu/) | Older journey planner, no longer used by the website | Legacy |
 
 ## Apps
 
