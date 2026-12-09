@@ -147,6 +147,7 @@ None.
 ## Notes
 
 - The server labels the body `text/html`. Parse it as JSON anyway.
+- The `siri` part is the same as [GetSiriStopMonitoring](siri/GetSiriStopMonitoring.md), which needs a key. This endpoint doesn't.
 - This is the live part of BusVarna. Refresh a stop at most once a minute, matching `ValidUntil`.
 
 ## Observed
