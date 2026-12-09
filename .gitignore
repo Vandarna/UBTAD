@@ -1,0 +1,15 @@
+.env
+.env.*
+*.har
+*.saz
+*.chls
+*.pcap
+*.pcapng
+captures/
+raw/
+httpdata*.json
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
