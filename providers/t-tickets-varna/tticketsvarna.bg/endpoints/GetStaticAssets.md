@@ -45,10 +45,10 @@ None.
 
 | Path | Contents |
 |---|---|
-| `/assets/index-B4WdKjM8.js` | Main app bundle, about 1.3 MB. API client, routes, GraphQL queries. |
-| `/assets/vendor-gH-7aFTg.js` | Third-party libraries |
-| `/assets/mui-DDKILv67.js` | Material UI |
-| `/assets/redux-BPtbZR1O.js` | Redux store |
+| `/assets/index-B4WdKjM8.js` | Main app bundle, about 1.3 MB (365 KB compressed). Every API call, the routes, and the GraphQL queries are here. |
+| `/assets/vendor-gH-7aFTg.js` | Third-party libraries, about 12 KB. No API calls. |
+| `/assets/mui-DDKILv67.js` | Material UI, about 355 KB. No API calls. |
+| `/assets/redux-BPtbZR1O.js` | Redux store, about 34 KB. No API calls. |
 | `/assets/index-BR0nIImR.css` | Styles |
 | `/assets/buying-tickets-banner-CL0pw9RH.png` | Banner image |
 | `/brand-logo.png`, `/favicon.png` | Logo and icon |

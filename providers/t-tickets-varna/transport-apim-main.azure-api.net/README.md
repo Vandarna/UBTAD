@@ -1,7 +1,7 @@
 # transport-apim-main.azure-api.net
 
 - Provider: [T-Tickets Varna](../)
-- Status: Partial
+- Status: Documented
 
 ## What this host does
 
@@ -10,9 +10,11 @@ This is the backend for the Ttickets Varna website. It's an Azure API Management
 | Path prefix | Service | Contents |
 |---|---|---|
 | `/pricing-service/` | Pricing | Ticket products and prices |
-| `/administration-service/` | Administration | Public settings, info and FAQ pages, announcements, feedback |
-| `/nomenclature-service/` | Nomenclatures | Lookup lists (not documented yet) |
-| `/user-service/` | Users | Login, registration, social sign-in, favorites (not documented; needs an account) |
+| `/administration-service/` | Administration | Public settings, info and FAQ pages and their images, announcements, feedback |
+| `/nomenclature-service/` | Nomenclatures | Lookup lists: passenger groups, ticket types, currencies, and more |
+| `/user-service/` | Users | Sign-in, registration, profile, favorites |
+| `/ticketing-service/` | Ticketing | Ticket orders, issued tickets, activation |
+| `/payment-service/` | Payments | Card payment start and status, saved cards |
 | `/otp/gtfs/v1` | OpenTripPlanner | GraphQL for routes, stops, live departures, and trip planning |
 
 The OpenTripPlanner feed ID is `VARNA_TRANSIT` and the agency is ОП ТАСРУД Варна. On 2026-12-09 the feed had 32 routes, all `BUS` or `TROLLEYBUS`.
@@ -35,7 +37,7 @@ Public REST endpoints: None (client headers sent, not enforced). The website sen
 
 GraphQL (`/otp/gtfs/v1`): None. The website sends no client headers to it.
 
-User endpoints under `/user-service/` and ticket purchases: Bearer token. The website gets the token from `/user-service/api/b2cauth/login` or from Google, Apple, or Facebook sign-in, and renews it with `/user-service/api/b2cauth/refresh`. We haven't documented these.
+Account endpoints (`/user-service/`, `/ticketing-service/`, `/payment-service/`): Bearer token, `Authorization: Bearer <access-token>`. The website gets the token from `/user-service/api/b2cauth/login` (or Google, Apple, or Facebook sign-in) and renews it with `/user-service/api/b2cauth/refresh`. Signed out, these returned 401 with an empty body. See [account/README.md](endpoints/account/README.md).
 
 ## Rate limits and quirks
 
@@ -61,6 +63,22 @@ User endpoints under `/user-service/` and ticket purchases: Bearer token. The we
 | [GetTransportZone](endpoints/GetTransportZone.md) | GET | `/administration-service/api/settings/public/transport-zone` | None | Documented |
 | [GetTicketActivation](endpoints/GetTicketActivation.md) | GET | `/administration-service/api/settings/public/ticket-activation` | None | Documented |
 | [GetInfoSections](endpoints/GetInfoSections.md) | GET | `/administration-service/api/info-sections/public` | None | Documented |
+| [GetInfoSectionImage](endpoints/GetInfoSectionImage.md) | GET | `/administration-service/api/info-sections/images/{sectionId}/{file}` | None | Documented |
+| [GetAnnouncements](endpoints/GetAnnouncements.md) | GET | `/administration-service/api/announcement/web` | None | Documented |
+| [GetNomenclatures](endpoints/GetNomenclatures.md) | GET | `/nomenclature-service/api/nomenclatures/...` | None | Documented |
+| [PostFeedback](endpoints/PostFeedback.md) | POST | `/administration-service/api/feedback` | None | Documented from code |
+
+### Account, tickets, and payments
+
+These need a signed-in user. They're documented from the website's JavaScript, and each service was checked signed out (401). Shared details are in [account/README.md](endpoints/account/README.md).
+
+| Page | Paths | Status |
+|---|---|---|
+| [B2cAuth](endpoints/account/B2cAuth.md) | `/user-service/api/b2cauth/*` | Documented from code |
+| [UserProfile](endpoints/account/UserProfile.md) | `/user-service/api/user/*`, `/user-service/api/auth/*` | Documented from code |
+| [Favorites](endpoints/account/Favorites.md) | `/user-service/api/favorites/*` | Documented from code |
+| [Tickets](endpoints/account/Tickets.md) | `/ticketing-service/api/*` | Documented from code |
+| [Payments](endpoints/account/Payments.md) | `/payment-service/api/payments/*` | Documented from code |
 
 ### GraphQL (OpenTripPlanner)
 
@@ -76,18 +94,7 @@ All operations go to `POST /otp/gtfs/v1`. Headers, error format, ID formats, and
 | [NearestStops](endpoints/otp-graphql/NearestStops.md) | Stops near a point | Documented |
 | [PlanTrip](endpoints/otp-graphql/PlanTrip.md) | Trip plans between two points | Documented |
 
-## Known but not documented
-
-These paths appear in the website's JavaScript. We haven't captured or verified them:
-
-- `GET /nomenclature-service/api/nomenclatures/{name}?lang={bg|en}`
-- `GET /administration-service/api/announcement/web` (sends `Accept-Language`)
-- `GET /administration-service/api/info-sections/images/{...}`
-- `POST /administration-service/api/feedback`
-- `/user-service/api/favorites` (Bearer token)
-- `/user-service/api/b2cauth/` followed by `login`, `register`, `refresh`, `status`, `account`, `verify-email`, `resend-verification`, `forgot-password`, `reset-password`, `change-email`, `change-name`, `change-password`, `migration-set-password`, `google`, `apple`, or `facebook`. Documenting these needs a test account, and every payload has to be fully redacted.
-- Ticket purchase and payment calls. Not captured.
-
 ## Changelog
 
 - 2026-12-09: folder created. The browser capture had headers but no bodies, so each example comes from one direct request on the same day. The GraphQL operation names and query text come from the website's JavaScript. The capture's 24 GraphQL POSTs had four body sizes (146, 302, about 584, and 805 bytes), which fits the map, stop, and departure operations. We can't map them exactly because the bodies weren't captured.
+- 2026-12-09: added the remaining endpoints from the website's four JavaScript bundles (`index`, `mui`, `redux`, `vendor`). Only `index` makes API calls. Public GETs were tested; account services were checked signed out.
