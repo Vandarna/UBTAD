@@ -1,17 +1,17 @@
 # www.telelink.city
 
 - Provider: [BurgasBus (Telelink)](../)
-- Status: Partial
+- Status: Documented
 
 ## What this host does
 
-The Telelink City API. Every path starts with the city's tenant ID. For Burgas that's `949021bc-c2c0-43ad-a146-20e19bbc3649`, from [GetPlannerSettings](../transport.burgasbus.info/endpoints/GetPlannerSettings.md).
+The Telelink City API: stops, routes, live vehicles, and the trip planner. Every path starts with the city's tenant ID. For Burgas that's `949021bc-c2c0-43ad-a146-20e19bbc3649`, from [GetPlannerSettings](../transport.burgasbus.info/endpoints/GetPlannerSettings.md).
 
 Base URL: `https://www.telelink.city/api/v1/{tenantId}/`
 
 ## Auth
 
-- Stops, routes, and vehicles: None. No headers, cookies, or tokens were needed on 2026-12-09.
+- Stops, routes, vehicles, and the planner: None. No headers, cookies, or tokens were needed on 2026-12-09.
 - Ticket purchase, payments, and accounts: Bearer token from the OpenID Connect server at `https://www.telelink.city/auth/v1`. Not documented.
 
 ## Rate limits and quirks
@@ -30,10 +30,10 @@ Base URL: `https://www.telelink.city/api/v1/{tenantId}/`
 | [GetStops](endpoints/GetStops.md) | GET | `/api/v1/{tenantId}/transport/planner/stops` | None | Documented |
 | [GetRoutes](endpoints/GetRoutes.md) | GET | `/api/v1/{tenantId}/transport/planner/routes` | None | Documented |
 | [GetVehicles](endpoints/GetVehicles.md) | GET | `/api/v1/{tenantId}/transport/planner/vehicles` | None | Documented |
+| [GetPlan](endpoints/GetPlan.md) | POST | `/api/v1/{tenantId}/transport/planner/plan` | None | Documented |
 
 ## Known but not documented
 
-- `/api/v1/{tenantId}/transport/planner/plan`: the trip planner. We haven't captured its parameters.
 - `/auth/v1`: sign-in for tickets and accounts.
 
 ## Changelog
