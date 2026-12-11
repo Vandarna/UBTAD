@@ -36,6 +36,11 @@ If you run one of these services and want a page changed or removed, open an iss
 | [Plovdiv bus timetable (TrueNorth)](providers/bus-plovdiv-truenorth/) | `www.bus.plovdiv.truenorth.bg` | Plovdiv stops, timetables, route shapes (no live data) | Documented |
 | [Plovdiv virtual board (EuroGPS)](providers/transport-plovdiv-eurogps/) | `transport.plovdiv.bg` | Plovdiv stops and live arrivals through a ZK web app | Partial |
 | [TransInfo Stara Zagora (EuroGPS)](providers/transinfo-stara-zagora/) | `transinfo.starazagora.bg`, `gtsz.asti.eurogps.eu` | Stara Zagora stops, lines, routes, live arrivals, timetables | Documented |
+| [TransInfo Dobrich (EuroGPS)](providers/transinfo-dobrich/) | `traffic.dobrich.bg`, `asti.dobrich.bg` | Dobrich stops, lines, routes, live arrivals, timetables | Documented |
+| [Blagoevgrad Traffic (Telelink)](providers/blagoevgrad-traffic/) | `blgtraffic.bg`, `www.telelink.city` | Blagoevgrad stops, routes, live vehicles, departure boards, trip planner | Documented |
+| [Sliven Traffic (OneBusAway)](providers/sliven-traffic/) | `www.sliventraffic.eu` | Sliven stops, routes, live arrivals, vehicles | Documented |
+| [Ruse municipal transport site](providers/transport-ruse/) | `transport.obshtinaruse.bg` | Ruse stops near a point, routes, HTML timetables (no live data) | Documented |
+| [Sources checked, no live API](providers/checked-without-api/) | various | Sites in Pleven, Shumen, Kazanlak, Asenovgrad, Samokov and others with no API | Stub |
 
 Status values:
 
