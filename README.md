@@ -35,6 +35,7 @@ If you run one of these services and want a page changed or removed, open an iss
 | [BurgasBus (Telelink)](providers/burgasbus/) | `transport.burgasbus.info`, `www.telelink.city` | Burgas stops, routes, departure boards, live vehicles, trip planner | Documented |
 | [Plovdiv bus timetable (TrueNorth)](providers/bus-plovdiv-truenorth/) | `www.bus.plovdiv.truenorth.bg` | Plovdiv stops, timetables, route shapes (no live data) | Documented |
 | [Plovdiv virtual board (EuroGPS)](providers/transport-plovdiv-eurogps/) | `transport.plovdiv.bg` | Plovdiv stops and live arrivals through a ZK web app | Partial |
+| [TransInfo Stara Zagora (EuroGPS)](providers/transinfo-stara-zagora/) | `transinfo.starazagora.bg`, `gtsz.asti.eurogps.eu` | Stara Zagora stops, lines, routes, live arrivals, timetables | Documented |
 
 Status values:
 
