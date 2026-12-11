@@ -24,7 +24,7 @@ None.
 
 ## Endpoints
 
-### Bus (Varna)
+### City bus and trolleybus shapes
 
 | Page | Method | Path | Auth | Status |
 |---|---|---|---|---|

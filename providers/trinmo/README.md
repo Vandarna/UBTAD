@@ -6,7 +6,7 @@
 
 Trinmo (`trinmo.org`) is a Bulgarian transport enthusiast site with fleet lists, photo galleries, and a live map. Its map API on `map.trinmo.org` serves two kinds of data:
 
-- Bus route shapes for Varna's city network (operator ТАСРУД, IDs prefixed `TASRUD_`).
+- Bus and trolleybus route shapes for 12 Bulgarian cities: `varna`, `stara-zagora`, `pleven`, `sliven`, `dobrich`, `blagoevgrad`, `asenovgrad`, `kazanlak`, `samokov`, `burgas`, `yambol`, and `haskovo`. Varna's shape IDs are prefixed `TASRUD_` (the operator ТАСРУД). Ruse and Shumen return `{"error":"No data"}` with 404.
 - BDZ railway data: stations, live trains, the timetable, station boards, single-train details, and track shapes.
 
 Other projects use Trinmo as a source. The TrueNorth BDZ map credits it for station coordinates.

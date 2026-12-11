@@ -23,7 +23,7 @@ None are required.
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `city` | string | Yes | `varna` is the only city we know works |
+| `city` | string | Yes | Tested with `varna`. [GetRouteShapes](GetRouteShapes.md) returned data for 11 more cities, so these likely work here too. |
 | `date` | `YYYY-MM-DD` | Yes as sent by clients | The service date |
 
 ### Body

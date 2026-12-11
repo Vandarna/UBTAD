@@ -23,7 +23,7 @@ None are required.
 
 | Name | Type | Required | Notes |
 |---|---|---|---|
-| `city` | string | Yes | `varna` |
+| `city` | string | Yes | One of `varna`, `stara-zagora`, `pleven`, `sliven`, `dobrich`, `blagoevgrad`, `asenovgrad`, `kazanlak`, `samokov`, `burgas`, `yambol`, and `haskovo` |
 | `date` | `YYYY-MM-DD` | Yes as sent by clients | The service date |
 
 ### Body
@@ -58,9 +58,10 @@ None.
 
 ## Notes
 
+- Shape counts by city on 2026-12-11: Stara Zagora 184, Varna 175, Sliven 76, Burgas 73, Kazanlak 72, Pleven 41 (including `TROLLEY_` routes), Dobrich 28, Blagoevgrad 26, Haskovo 20, Samokov 18, Asenovgrad 13, Yambol 12.
 - Fetch it together with [GetShapes](GetShapes.md) and cache both for the day.
 
 ## Observed
 
 - First documented: 2026-12-09
-- Last verified: 2026-12-09
+- Last verified: 2026-12-11 (route-shapes coverage per city)
