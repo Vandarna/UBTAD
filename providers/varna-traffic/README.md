@@ -4,7 +4,7 @@
 
 ## What it is
 
-VarnaTraffic (Варна Трафик) is the live public transport site for Varna. It shows stops, live arrival boards, bus positions, timetables, and a trip planner for the city's buses and trolleybuses. The site loads its data from JSON endpoints under `/Ajax/` on the same host.
+VarnaTraffic (Варна Трафик) is the live public transport site for Varna. It shows stops, live arrival boards (over a WebSocket or by polling), bus positions, timetables, and a trip planner for the city's buses and trolleybuses. The site loads its data from JSON endpoints under `/Ajax/` on the same host.
 
 ## Hosts
 

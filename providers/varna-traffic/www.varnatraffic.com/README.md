@@ -30,8 +30,13 @@ None. A plain `GET` with no extra headers returned data on 2026-12-09. The websi
 | [FindStationDevices](endpoints/FindStationDevices.md) | GET | `/Ajax/FindStationDevices` | None | Documented |
 | [GetDeviceStateAndStations](endpoints/GetDeviceStateAndStations.md) | GET | `/Ajax/GetDeviceStateAndStations` | None | Documented |
 | [CalcRoute](endpoints/CalcRoute.md) | GET | `/Ajax/CalcRoute` | None | Documented |
+| [FindNearestStations](endpoints/FindNearestStations.md) | GET | `/Ajax/FindNearestStations` | None | Documented |
+| [FindStation](endpoints/FindStation.md) | GET | `/Ajax/FindStation` | None | Documented |
+| [GetDestStations](endpoints/GetDestStations.md) | GET | `/Ajax/GetDestStations` | None | Documented |
+| [WebSocket](endpoints/WebSocket.md) | WebSocket | `wss://www.varnatraffic.com/api/WS` | None | Documented |
 | [GetLineTimetablePage](endpoints/GetLineTimetablePage.md) | GET | `/bg-BG/Line/Index/{line}` | None | Partial |
 
 ## Changelog
 
 - 2026-12-09: folder created. Every endpoint was requested once on this date.
+- 2026-12-11: added the live WebSocket and three search endpoints, found in the scripts served through `/Ajax/ComboService`. `FindStationDevices` updated with new fields.
