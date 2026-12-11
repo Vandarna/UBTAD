@@ -1,5 +1,7 @@
 # Vandarna's Unofficial Bulgarian Transport API Docs
 
+**English** | [Български](README.bg.md) | [Русский](README.ru.md)
+
 Community notes on the public and reverse-engineered APIs behind Bulgarian bus, rail, and ticketing services.
 
 ## Read this first
@@ -29,7 +31,7 @@ If you run one of these services and want a page changed or removed, open an iss
 | [LiveTransport](providers/livetransport/) | `api.livetransport.eu`, `routing.livetransport.eu` | Bulgarian and other cities: stops, routes, live vehicles and departures, timetables, dispatches, statistics, trip planner | Documented |
 | [BDZ live map (TrueNorth)](providers/bdz-map-live-truenorth/) | `bdz-map-live.truenorth.bg` | National rail: stations, live trains, disruptions | Documented |
 | [BDZmap](providers/bdzmap/) | `www.bdzmap.com` | National rail: live trains, stations | Documented |
-| [Trinmo](providers/trinmo/) | `map.trinmo.org` | Varna bus shapes; national rail stations, trains, boards, timetable, track shapes | Documented |
+| [Trinmo](providers/trinmo/) | `map.trinmo.org` | City bus and trolleybus shapes in 12 cities; national rail stations, trains, boards, timetable, track shapes | Documented |
 | [OSRM public routing](providers/osrm/) | `router.project-osrm.org`, `routing.openstreetmap.de` | Driving, walking, and cycling routes from OpenStreetMap data | Documented |
 | [BusVarna](providers/busvarna/) | `busvarna.com` | Varna stops, routes, live arrivals, vehicles, timetables (OneBusAway, SIRI and REST) | Documented |
 | [BurgasBus (Telelink)](providers/burgasbus/) | `transport.burgasbus.info`, `www.telelink.city` | Burgas stops, routes, departure boards, live vehicles, trip planner | Documented |
